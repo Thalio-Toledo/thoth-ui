@@ -1,0 +1,220 @@
+<div class="page-container">
+  
+  <main class="main-content">
+    
+    <div class="dashboard-section">
+      
+      <div class="content-header">
+        <div class="header-titles">
+          <div class="breadcrumb">
+            <span>Avaliações</span> <i class="pi pi-chevron-right"></i> 
+            <span>Métricas Personalizadas</span> <i class="pi pi-chevron-right"></i> 
+            <span class="breadcrumb-current">Configurar Métricas</span>
+          </div>
+          <h1 class="page-title">Configurar Métricas por Desenvolvedor</h1>
+          <p class="page-subtitle">Crie e personalize as métricas que serão utilizadas para avaliar o desempenho do desenvolvedor.</p>
+        </div>
+        <p-button label="Histórico de alterações" icon="pi pi-history" severity="secondary" [outlined]="true" size="small"></p-button>
+      </div>
+
+      <p-card class="custom-card border-gray">
+        <label class="section-label">Desenvolvedor</label>
+        <div class="developer-selector">
+          <div class="developer-info">
+            <p-avatar image="https://avatars.githubusercontent.com/u/69974271?s=400&u=9955c9c19d251083308d539a51db459dd5d63ef7&v=4" shape="circle" size="large"></p-avatar>
+            <div class="developer-text">
+              <span class="dev-name">Thalio Toledo</span>
+              <span class="dev-role">Desenvolvedor Backend</span>
+            </div>
+          </div>
+          <i class="pi pi-chevron-down selector-arrow"></i>
+        </div>
+      </p-card>
+
+      <p-card class="custom-card border-gray">
+        <div class="table-header-container">
+          <div class="table-title-group">
+            <h2 class="section-title">Métricas do Desenvolvedor</h2>
+            <span class="weight-total">Total de peso atribuído: 100%</span>
+            <p-tag severity="success" value="Peso válido" icon="pi pi-check" styleClass="custom-tag-success"></p-tag>
+          </div>
+          <p-button label="Nova Métricas" icon="pi pi-plus" size="small" styleClass="btn-primary"></p-button>
+        </div>
+
+        <p-table [value]="metricas" dataKey="id" responsiveLayout="scroll" styleClass="p-datatable-sm metric-table">
+          <ng-template #header>
+            <tr>
+              <th class="col-metric">Métrica</th>
+              <th>Tipo</th>
+              <th>Peso (%)</th>
+              <th>Periodicidade</th>
+              <th>Origem</th>
+              <th>Ativa</th>
+              <th class="col-actions">Ações</th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-metrica>
+            <tr>
+              <td>
+                <div class="metric-cell">
+                  <div [class]="'metric-icon-wrapper ' + metrica.iconBg">
+                    <i [class]="'pi ' + metrica.icon"></i>
+                  </div>
+                  <div class="metric-details">
+                    <div class="metric-name">{{ metrica.nome }}</div>
+                    <div class="metric-description">{{ metrica.descricao }}</div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <p-tag [severity]="metrica.tipoSeverity" [value]="metrica.tipo" class="type-tag"></p-tag>
+              </td>
+              <td class="metric-weight">{{ metrica.peso }}%</td>
+              <td class="metric-period">{{ metrica.periodicidade }}</td>
+              <td>
+                <span [class]="'origin-badge ' + metrica.origemClass">
+                  {{ metrica.origem }}
+                </span>
+              </td>
+              <td>
+                <!-- <p-inputSwitch [(ngModel)]="metrica.ativa" aria-label="Ativar métrica"></p-inputSwitch> -->
+              </td>
+              <td>
+                <div class="actions-cell">
+                  <p-button icon="pi pi-pencil" severity="secondary" [text]="true" size="small" styleClass="btn-action-edit"></p-button>
+                  <p-button icon="pi pi-trash" severity="danger" [text]="true" size="small" styleClass="btn-action-delete"></p-button>
+                </div>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </p-card>
+
+      <p-card class="custom-card border-gray">
+        <div class="preview-header">
+          <h2 class="section-title-sm">Prévia do Cálculo de Desempenho</h2>
+          <i class="pi pi-info-circle info-icon" pTooltip="Como a nota final é baseada no peso das métricas"></i>
+        </div>
+
+        <div class="preview-grid">
+          <div class="info-block">
+            <div class="info-block-content">
+              <h4 class="info-block-title">Como funciona?</h4>
+              <p class="info-block-text">Cada métrica tem um peso que contribui para o score final do desenvolvedor.</p>
+            </div>
+            <a href="#" class="info-block-link">Saiba mais</a>
+          </div>
+
+          <div class="calc-list">
+            <div *ngFor="let item of previewCalculo" class="calc-item">
+              <div class="calc-item-left">
+                <i [class]="'pi ' + item.icon + ' ' + item.iconColor"></i>
+                <span>{{ item.nome }}</span>
+              </div>
+              <div class="calc-item-right">
+                <span class="calc-grade">{{ item.nota }}</span>
+                <span class="calc-points">{{ item.pontos }} pts</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="score-card">
+            <span class="score-title">Score Final Estimado</span>
+            <div class="score-value">
+              79,5 <span class="score-max">/ 100</span>
+            </div>
+            <div class="score-progress-bar">
+              <div class="score-progress-fill" style="width: 79.5%"></div>
+            </div>
+            <span class="score-status">
+              <i class="pi pi-star-fill"></i> Bom desempenho
+            </span>
+          </div>
+        </div>
+      </p-card>
+    </div>
+
+    <aside class="form-panel">
+      <div class="panel-container">
+        <div class="panel-header">
+          <h2 class="panel-title">Nova Métrica</h2>
+          <i class="pi pi-times close-panel-icon"></i>
+        </div>
+
+        @if(form){
+            <form [formGroup]="form" class="form-body">
+                <div class="form-group">
+                    <label class="form-label-bold">Nome da Métrica <span class="required-asterisk">*</span></label>
+                    <input formControlName="name" pInputText placeholder="Ex.: Qualidade de Código"/>
+                </div>
+        
+                <div class="form-group">
+                    <label class="form-label-bold">Descrição</label>
+                    <textarea formControlName="description" pTextarea rows="3" placeholder="Descreva o que será avaliado nesta métrica" class="p-inputtext-sm w-full no-resize"></textarea>
+                </div>
+        
+                <div class="form-group">
+                    <label class="form-label-bold">Tipo de Avaliação <span class="required-asterisk">*</span></label>
+                    <p-select formControlName="metricType" [options]="tiposAvaliacao" placeholder="Selecione o tipo" optionLabel="label"  class="w-full md:w-56" />
+                </div>
+        
+                <div class="form-group">
+                    <label class="form-label-bold">Peso (%) <span class="required-asterisk">*</span></label>
+                    <input formControlName="weight" pInputText placeholder="Ex.: 30" class="p-inputtext-sm w-full" />
+                    <span class="form-help-text">A soma dos pesos deve ser 100%</span>
+                </div>
+        
+                <div class="form-group">
+                    <label class="form-label-bold">Periodicidade <span class="required-asterisk">*</span></label>
+                    <p-select formControlName="periodicity" [options]="periodicidades" placeholder="Selecione a periodicidade" optionLabel="label"  class="w-full md:w-56" />
+                </div>
+        
+                <div class="form-group">
+                    <label class="form-label-bold">Origem da Avaliação <span class="required-asterisk">*</span></label>
+                    <div class="radio-group">
+                        @for (source of sources; track $index) {
+                            <div class="field-checkbox">
+                            <p-radioButton
+                                [value]="source"
+                                formControlName="source" />
+                            <label [for]="source.value" class="ml-2">{{ source.label }}</label>
+                            </div>
+                        }
+
+                    </div>
+
+                </div>
+        
+                <div class="form-group">
+                    <label class="form-label-bold">Critério / Regra (opcional)</label>
+                    <textarea formControlName="rule" pTextarea rows="2" placeholder="Ex.: PR aprovado sem retrabalho, cobertura de testes mínima de 80%" class="p-inputtext-sm w-full no-resize"></textarea>
+                </div>
+        
+                <!-- <div class="form-row-switch">
+                    <span class="form-label-bold">Ativa</span>
+                    <p-inputSwitch [(ngModel)]="novaMetricaAtiva"></p-inputSwitch>
+                </div> -->
+            </form>
+
+        }
+
+
+
+      </div>
+
+      <div class="panel-footer">
+        <div class="action-buttons-group">
+          <p-button label="Cancelar" severity="secondary" [outlined]="true" styleClass="btn-footer-cancel"></p-button>
+          <p-button label="Salvar Métrica" styleClass="btn-footer-save"></p-button>
+        </div>
+        
+        <div class="tip-box">
+          <span class="tip-title">Dica</span>
+          <p class="tip-text">Utilize critérios claros e objetivos para garantir avaliações justas e transparentes.</p>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+</div>
+

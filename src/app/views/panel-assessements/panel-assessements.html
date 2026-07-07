@@ -1,0 +1,60 @@
+<header>
+    <h2>Avaliações</h2>
+    <input type="text" pInputText />
+</header>
+
+<p-panel header="Header">
+    <div>
+        <p>Acompanhe e gerencie todas as avaliações de desempenho</p>
+        <p-button icon="pi pi-plus" label="Nova Avaliação"/>
+    </div>
+
+    <div class="assessement-menu">
+        @for (item of menu; track $index) {
+
+        <p-card>
+            <p><strong>{{item.label}}</strong></p>
+            <i [class]="item.icon"></i>
+            <h2>{{item.count}}</h2>
+            <p>{{item.description}}</p>
+        </p-card>
+        }
+
+    </div>
+
+</p-panel>
+
+
+
+<p-panel header="Header">
+
+    <p-card class="assessement-filter">
+
+    </p-card>
+
+    <p-table [value]="assessements" [tableStyle]="{ 'min-width': '50rem' }">
+        <ng-template #header>
+            <tr>
+                <th>Avaliação</th>
+                <th>Desenvolvedor</th>
+                <th>Período</th>
+                <th>Avaliador</th>
+                <th>Status</th>
+                <th>Nota Geral</th>
+                <th>Ações</th>
+            </tr>
+        </ng-template>
+        <ng-template #body let-assessement>
+            <tr>
+                <td>{{ assessement.name }}</td>
+                <td>{{ assessement.assessedName }}</td>
+                <td>{{ assessement.startDate | date:'dd/MM/yyyy' }} - {{assessement.endDate | date:'dd/MM/yyyy'}}</td>
+                <td>{{ assessement.assessorName }}</td>
+                <td>{{ assessement.status }}</td>
+                <td>{{ assessement.rating }}</td>
+                <td>Edit</td>
+            </tr>
+        </ng-template>
+    </p-table>
+
+</p-panel>

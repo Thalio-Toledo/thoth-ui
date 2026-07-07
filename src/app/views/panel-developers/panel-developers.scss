@@ -1,0 +1,39 @@
+.developers-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 8px 0;
+}
+
+.developer-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 220px;
+    padding: 20px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #1f2937, #111827);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.developer-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 34px rgba(15, 23, 42, 0.34);
+}
+
+.developer-card h3 {
+    margin: 12px 0 6px;
+    font-size: 1.1rem;
+}
+
+.developer-card p {
+    margin: 2px 0;
+    color: #cbd5e1;
+}
+
+.developer-card .p-avatar {
+    border: 3px solid rgba(255, 255, 255, 0.16);
+}

@@ -1,0 +1,41 @@
+<div class="dashboard">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" [class.collapsed]="collapsed">
+
+    <div class="logo">
+      <i class="pi pi-chart-line"></i>
+      @if(!collapsed){
+          <span>DESENVOLVE</span>
+      }
+    </div>
+
+
+    <nav class="menu">
+
+      @for (item of menu; track $index) {
+        <a class="menu-item" [routerLink]="item.routerLink">
+          <i [class]="item.icon"></i>
+          @if(!collapsed){
+            <span >{{item.label}}</span>
+          }
+        </a>
+      }
+
+    </nav>
+
+    <p-button icon="pi pi-angle-left " severity="info"  class="collapse-btn" (click)="toggleMenu()"></p-button>
+
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <!-- CONTENT -->
+    <main class="content">
+      <!-- aqui entra sua tela -->
+      <router-outlet></router-outlet>
+    </main>
+
+  </div>
+
+</div>

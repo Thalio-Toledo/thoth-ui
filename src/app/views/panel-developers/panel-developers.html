@@ -1,0 +1,16 @@
+<header>
+    <h2>Desenvolvedores</h2>
+    <input type="text" pInputText />
+    <p-button label="Adicionar novo"/>
+</header>
+
+<div class="developers-content">
+    @for (developer of developers; track $index) {
+        <p-card class="developer-card">
+            <p-avatar image="https://avatars.githubusercontent.com/u/69974271?s=400&u=9955c9c19d251083308d539a51db459dd5d63ef7&v=4" shape="circle" size="large"></p-avatar>
+            <h3>{{developer.name}}</h3>
+            <p>{{developer.role}}</p>
+            <p>{{developer.Level}}</p>
+        </p-card>
+    }
+</div>
